@@ -4,7 +4,12 @@
     <p class="mb-4 custom-subtitle">Visualize todos os certificados gerados</p>
   </div>
 
-  <div class="list-certificates w-100">
-    <app-item-certificado></app-item-certificado>
+  <div class="custom-card w-100">
+    <i class="ph ph-certificate"></i>
+    <div class="custom-warning-titles">
+      <h2 class="card-title">Nenhum certificado gerado</h2>
+      <p class="card-subtitle">Clique no botão abaixo para gerar um certificado</p>
+    </div>
+    <app-secondary-button routerLink="/certificados/novo" textoBotao="Gerar Certificado" phClass="ph ph-plus"></app-secondary-button>
   </div>
 </div>

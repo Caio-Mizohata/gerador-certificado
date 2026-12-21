@@ -1,4 +1,6 @@
-<button type="button" class="custom-button">
-  <i class="ph ph-plus"></i>
-  Botão secundário
+<button type="button" class="custom-button" [style.opacity]="disabled ? 0.5 : 1" [disabled]="disabled">
+  @if (phClass) {
+    <i class="{{ phClass }}"></i>
+  }
+  {{ textoBotao }}
 </button>
