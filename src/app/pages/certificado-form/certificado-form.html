@@ -1,4 +1,4 @@
-<div class="d-flex flex-column align-items-center">
+<form [formGroup]="form" novalidate class="d-flex flex-column align-items-center">
   <div class="content-titles">
     <h1 class="fw-bold custom-title">Gerar Certificado</h1>
     <p class="mb-4 custom-subtitle">Preencha os campos para gerar o certificado</p>
@@ -7,51 +7,44 @@
     <h2 class="card-title">Novo certificado</h2>
     <div class="mb-3 custom-input-group">
       <label for="nome" class="form-label">Nome</label>
-      <input type="text" id="nome" class="form-control custom-input" placeholder="Nome do nome">
-      <div class="error-message d-flex align-items-center">
-        <i class="ph ph-warning-circle"></i>
-        <p class="m-0">Error message</p>
-      </div>
+      <input formControlName="nome" type="text" id="nome" class="form-control custom-input" placeholder="Nome do aluno">
+      @let nomeCtrl = form.controls.nome;
+      @if (nomeCtrl.invalid && (nomeCtrl.dirty || nomeCtrl.touched)) {
+        <div class="error-message d-flex align-items-center">
+          <i class="ph ph-warning-circle"></i>
+          @if (nomeCtrl.hasError('required')) {
+            <p class="m-0">Nome é obrigatório</p>
+          } @else if (nomeCtrl.hasError('minlength') || nomeCtrl.hasError('maxlength')) {
+            <p class="m-0">Nome deve ter entre 2 e 100 caracteres</p>
+          }
+        </div>
+      }
     </div>
-    <div class="mb-3 d-flex align-items-end custom-input-group">
-      <div class="flex-grow-1 me-2">
-        <label for="atividade" class="form-label">Atividade</label>
-        <input type="text" id="atividade" class="form-control custom-input" placeholder="Atividade exercida">
+    <div class="mb-3 custom-input-group">
+      <div class="d-flex align-items-end">
+        <div class="flex-grow-1 me-2">
+          <label for="atividade" class="form-label">Atividade</label>
+          <input formControlName="atividade" type="text" id="atividade" class="form-control custom-input" placeholder="Atividade exercida">
+        </div>
+        <app-secondary-button textoBotao="Adicionar" phClass="ph ph-plus"></app-secondary-button>
       </div>
-      <app-secondary-button></app-secondary-button>
     </div>
     <div class="atividade-group">
       <label for="lista-atividades" class="form-label">Lista de atividade</label>
       <div class="item-list w-100">
-        <div class="item">
-          <span class="item-text">Configuração com Angular CLI</span>
-          <div class="remove-btn">
-            <i class="ph-bold ph-x"></i>
+        @for (atividade of atividades; track $index) {
+          <div class="item">
+            <span class="item-text">{{ atividade }}</span>
+            <div class="remove-btn">
+              <i class="ph ph-x-circle"></i>
+            </div>
           </div>
-        </div>
-        <hr>
-         <div class="item">
-          <span class="item-text">Configuração com Angular CLI</span>
-          <div class="remove-btn">
-            <i class="ph-bold ph-x"></i>
-          </div>
-        </div>
-        <hr>
-         <div class="item">
-          <span class="item-text">Configuração com Angular CLI</span>
-          <div class="remove-btn">
-            <i class="ph-bold ph-x"></i>
-          </div>
-        </div>
-        <hr>
-         <div class="item">
-          <span class="item-text">Configuração com Angular CLI</span>
-          <div class="remove-btn">
-            <i class="ph-bold ph-x"></i>
-          </div>
-        </div>
+          @if (!$last) {
+            <hr>
+          }
+        }
       </div>
     </div>
-    <app-primary-button></app-primary-button>
+    <app-primary-button routerLink="/certificados" textoBotao="Gerar Certificado" [disabled]="form.invalid"></app-primary-button>
   </div>
-</div>
+</form>
